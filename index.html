@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>AtharvVerse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;1000&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash active">
+    <div class="splashCard">
+      <div class="splashLogo">⚡</div>
+      <div class="splashTitle">AtharvVerse</div>
+      <div class="splashSub">Futuristic Mini-Games Universe</div>
+      <div class="splashBar"><div class="splashFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Emoji Rain -->
+  <div id="emojiRain" class="emojiRain"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">Hello</div>
+
+  <!-- App Shell -->
+  <div class="appShell">
+
+    <!-- Top Bar -->
+    <header class="topBar">
+      <div class="topLeft">
+        <div class="brand">
+          <div class="brandDot"></div>
+          <div class="brandText">Atharvvverse</div>
+        </div>
+        <div id="topStatus" class="topStatus">Home Ready 🔥</div>
+      </div>
+
+      <div class="topRight">
+        <button id="aiBtn" class="iconBtn" title="AI Buddy">
+          <i class="fa-solid fa-robot"></i>
+        </button>
+        <button id="themeBtn" class="iconBtn" title="Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="logoutBtn" class="iconBtn danger" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Views -->
+    <main class="views">
+
+      <!-- HOME -->
+      <section id="viewHome" class="view active">
+        <div class="heroCard">
+          <div class="heroGlow"></div>
+          <div class="heroTitle">Welcome to AtharvVerse 😈🔥</div>
+          <div class="heroSub">
+            Games • AI Buddy • Neon Universe • Play with Friends (Next)
+          </div>
+
+          <div class="heroActions">
+            <button id="goGamesBtn" class="btn primary">
+              <i class="fa-solid fa-gamepad"></i> Explore Games
+            </button>
+            <button id="goChatBtn" class="btn ghost">
+              <i class="fa-solid fa-message"></i> Chat
+            </button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="miniCard">
+            <div class="miniTitle">🔥 Quick Tips</div>
+            <div class="miniText">
+              • Use AI Buddy: <b>open ludo</b>, <b>open carrom</b><br/>
+              • In games choose <b>AI/Friend</b> + difficulty<br/>
+              • Fullscreen mode inside games
+            </div>
+          </div>
+
+          <div class="miniCard">
+            <div class="miniTitle">⚡ Futuristic Modes</div>
+            <div class="miniText">
+              Neon / Dark / Light theme<br/>
+              Smooth animations + clean UI
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="viewChat" class="view">
+        <div class="panel">
+          <div class="panelHead">
+            <div class="panelTitle">Chatbox</div>
+            <div class="panelSub">Your personal mini chat</div>
+          </div>
+
+          <div id="chatMessages" class="chatMessages"></div>
+
+          <div class="chatRow">
+            <input id="chatInput" class="input" placeholder="Type message..." />
+            <button id="sendChatBtn" class="btn primary">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <button id="clearChatBtn" class="btn ghost">
+              <i class="fa-solid fa-broom"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMES -->
+      <section id="viewGames" class="view">
+        <div class="panel">
+          <div class="panelHead">
+            <div>
+              <div class="panelTitle">Games</div>
+              <div class="panelSub">Tap a game to play fullscreen</div>
+            </div>
+            <button id="shuffleGamesBtn" class="btn ghost">
+              <i class="fa-solid fa-shuffle"></i> Shuffle
+            </button>
+          </div>
+
+          <input id="gameSearch" class="input" placeholder="Search games (ludo, carrom, chess...)" />
+
+          <div id="gamesGrid" class="gamesGrid"></div>
+          
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="viewProfile" class="view">
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+  <input id="friendUidInput" class="input" placeholder="Enter Friend UID (UID-XXXX)" />
+  <button class="btn primary" onclick="sendFriendRequest(document.getElementById('friendUidInput').value)">
+    Send Request
+  </button>
+</div>
+<div style="margin-top:12px;">
+  <input id="acceptUidInput" class="input" placeholder="Enter UID to accept (UID-XXXX)" />
+  <button class="btn ghost" onclick="acceptFriendRequest(document.getElementById('acceptUidInput').value)">
+    Accept Request
+  </button>
+</div>
+
+        <div class="panel">
+          <div class="profileActions">
+            <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:12px 0;">
+
+<div class="miniTitle">👥 Friends System</div>
+
+<input id="friendSearchUid" class="input" placeholder="Enter Friend UID to search..." />
+<button id="sendFriendReqBtn" class="btn primary">
+  <i class="fa-solid fa-user-plus"></i> Send Friend Request
+</button>
+
+<div style="margin-top:12px;"></div>
+
+<div class="miniTitle">📩 Friend Requests</div>
+<div id="friendRequestsList" class="chatMessages" style="height:180px;"></div>
+
+<div style="margin-top:12px;"></div>
+
+<div class="miniTitle">✅ Your Friends</div>
+<div id="friendsList" class="chatMessages" style="height:220px;"></div>
+
+<div style="margin-top:12px;"></div>
+
+<div class="miniTitle">💬 Friend Chat</div>
+<div id="friendChatBox" class="chatMessages" style="height:260px;"></div>
+
+<div class="chatRow">
+  <input id="friendChatInput" class="input" placeholder="Type message to friend..." />
+  <button id="sendFriendMsgBtn" class="btn primary">
+    <i class="fa-solid fa-paper-plane"></i>
+  </button>
+</div>
+
+
+          <div class="panelHead">
+            <div class="panelTitle">Profile</div>
+            <div class="panelSub">Avatar + UID</div>
+          </div>
+
+          <div class="profileRow">
+            <div class="avatarWrap">
+              <img id="avatarImg" class="avatarImg" alt="avatar" />
+              <div id="avatarFallback" class="avatarFallback">A</div>
+            </div>
+
+            <div class="profileInfo">
+              <div class="pLine"><b>Name:</b> <span id="pName">Atharva</span></div>
+              <div class="pLine"><b>Email:</b> <span id="pEmail">guest@atharvverse.com</span></div>
+              <div class="pLine"><b>UID:</b> <span id="pUid">UID-XXXX</span></div>
+
+              <div class="profileActions">
+                <input id="avatarUrl" class="input" placeholder="Paste avatar image URL..." />
+                <button id="saveAvatarBtn" class="btn primary">
+                  <i class="fa-solid fa-image"></i> Save Avatar
+                </button>
+                <button id="copyUidBtn" class="btn ghost">
+                  <i class="fa-solid fa-copy"></i> Copy UID
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottomNav">
+      <button class="navBtn active" data-view="Home">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+      </button>
+      <button class="navBtn" data-view="Games">
+        <i class="fa-solid fa-gamepad"></i><span>Games</span>
+      </button>
+      <button class="navBtn" data-view="Chat">
+        <i class="fa-solid fa-message"></i><span>Chat</span>
+      </button>
+      <button class="navBtn" data-view="Profile">
+        <i class="fa-solid fa-user"></i><span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- GAME MODAL -->
+  <div id="gameModal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalTop">
+        <div>
+          <div id="gameTitle" class="modalTitle">Game</div>
+          <div id="gameSub" class="modalSub">Mode • Difficulty</div>
+        </div>
+
+        <div class="modalBtns">
+          <select id="modeSelect" class="select">
+            <option value="ai">AI</option>
+            <option value="friend">Friend</option>
+          </select>
+
+          <select id="diffSelect" class="select">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+
+          <button id="resetGameBtn" class="btn ghost">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+
+          <button id="closeGameBtn" class="btn danger">
+            <i class="fa-solid fa-xmark"></i> Back
+          </button>
+        </div>
+      </div>
+
+      <div id="gameArea" class="gameArea"></div>
+    </div>
+  </div>
+
+  <!-- AI MODAL -->
+  <div id="aiModal" class="modal hidden">
+    <div class="modalCard aiCard">
+      <div class="modalTop">
+        <div>
+          <div class="modalTitle">AI Buddy 😈</div>
+          <div class="modalSub">Try: open ludo / open carrom / open chess</div>
+        </div>
+        <button id="closeAiBtn" class="btn danger">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="aiChat" class="chatMessages"></div>
+
+      <div class="chatRow">
+        <input id="aiInput" class="input" placeholder="Ask AI..." />
+        <button id="aiSendBtn" class="btn primary">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+<!-- ✅ Firebase (Realtime DB) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    set,
+    get,
+    update,
+    onValue,
+    push
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBfpPOwLThiogiPnu3s6k03ouOqdVTpSEk",
+    authDomain: "instamine-c52a1.firebaseapp.com",
+    databaseURL: "https://instamine-c52a1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "instamine-c52a1",
+    storageBucket: "instamine-c52a1.firebasestorage.app",
+    messagingSenderId: "651174064435",
+    appId: "1:651174064435:web:86b4d3c397a80a9c074e46",
+    measurementId: "G-2HR7Y7VMX1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // attach firebase functions to window so app.js can use them
+  window.db = db;
+  window.ref = ref;
+  window.set = set;
+  window.get = get;
+  window.update = update;
+  window.onValue = onValue;
+  window.push = push;
+
+  console.log("🔥 Firebase loaded and attached to window.*");
+</script>
+
+<!-- Your main app -->
+<script src="app.js"></script>
+</body>
+</html>
